@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Checkpoint</title>
+    <!-- CDN de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- CDN de Chart.js provisto en la lección -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Iconos de Google Material para darle realismo a las tarjetas -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="bg-gray-50 font-sans text-gray-800 antialiased min-height-screen">
+
+    <!-- Contenedor Principal del Dashboard -->
+    <div class="p-8 max-w-[1400px] mx-auto space-y-8">
+        
+        <!-- Encabezado del Dashboard -->
+        <div class="flex justify-between items-center border-b border-gray-200 pb-5">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900 tracking-tight">Panel de Control</h1>
+                <p class="text-sm text-gray-500 mt-1">Resumen general del rendimiento de la plataforma.</p>
+            </div>
+            <div class="text-sm bg-white px-4 py-2 rounded-lg shadow-sm border border-gray-200 font-medium text-gray-600">
+                Periodo Actual: <span class="text-blue-600 font-semibold">Anual 2024</span>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 1: Las 4 Tarjetas de Estadísticas superiores -->
+        <div class="grid grid-cols-4 gap-6">
+            
+            <!-- Tarjeta 1: Usuarios Activos -->
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex items-center justify-between">
+                <div class="space-y-2">
+                    <p class="text-xs font-semibold tracking-wider text-gray-400 uppercase">Usuarios Activos</p>
+                    <h3 class="text-3xl font-bold text-gray-900">9,100</h3>
+                    <p class="text-xs text-green-600 flex items-center font-medium">
+                        <span class="material-icons text-sm mr-1">trending_up</span> +15.4% <span class="text-gray-400 ml-1">vs mes anterior</span>
+                    </p>
+                </div>
+                <div class="p-3 bg-blue-50 text-blue-600 rounded-lg">
+                    <span class="material-icons text-2xl">group</span>
+                </div>
+            </div>
+
+            <!-- Tarjeta 2: Ingresos Totales -->
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex items-center justify-between">
+                <div class="space-y-2">
+                    <p class="text-xs font-semibold tracking-wider text-gray-400 uppercase">Ingresos Totales</p>
+                    <h3 class="text-3xl font-bold text-gray-900">$29,000</h3>
+                    <p class="text-xs text-green-600 flex items-center font-medium">
+                        <span class="material-icons text-sm mr-1">trending_up</span> +8.2% <span class="text-gray-400 ml-1">vs objetivo</span>
+                    </p>
+                </div>
+                <div class="p-3 bg-emerald-50 text-emerald-600 rounded-lg">
+                    <span class="material-icons text-2xl">payments</span>
+                </div>
+            </div>
+
+            <!-- Tarjeta 3: Tasa de Conversión -->
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex items-center justify-between">
+                <div class="space-y-2">
+                    <p class="text-xs font-semibold tracking-wider text-gray-400 uppercase">Tasa de Conversión</p>
+                    <h3 class="text-3xl font-bold text-gray-900">4.83%</h3>
+                    <p class="text-xs text-red-600 flex items-center font-medium">
+                        <span class="material-icons text-sm mr-1">trending_down</span> -0.4% <span class="text-gray-400 ml-1">esta semana</span>
+                    </p>
+                </div>
+                <div class="p-3 bg-amber-50 text-amber-600 rounded-lg">
+                    <span class="material-icons text-2xl">ads_click</span>
+                </div>
+            </div>
+
+            <!-- Tarjeta 4: Sesiones Promedio -->
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex items-center justify-between">
+                <div class="space-y-2">
+                    <p class="text-xs font-semibold tracking-wider text-gray-400 uppercase">Sesiones Promedio</p>
+                    <h3 class="text-3xl font-bold text-gray-900">12m 45s</h3>
+                    <p class="text-xs text-green-600 flex items-center font-medium">
+                        <span class="material-icons text-sm mr-1">trending_up</span> +2.1m <span class="text-gray-400 ml-1">por usuario</span>
+                    </p>
+                </div>
+                <div class="p-3 bg-purple-50 text-purple-600 rounded-lg">
+                    <span class="material-icons text-2xl">hourglass_empty</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SECCIÓN 2: Las 2 Tarjetas con las Gráficas -->
+        <div class="grid grid-cols-2 gap-6">
+            
+            <!-- Tarjeta de Gráfica de Línea -->
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex flex-col space-y-4">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h2 class="text-lg font-bold text-gray-900">Crecimiento de Usuarios</h2>
+                        <p class="text-xs text-gray-400">Comparativa del volumen de usuarios de 2023 vs 2024</p>
+                    </div>
+                    <span class="text-xs font-semibold bg-blue-50 text-blue-700 px-2.5 py-1 rounded-md">Tendencia Activa</span>
+                </div>
+                <!-- Contenedor con altura fija para evitar desborde de Chart.js -->
+                <div class="relative h-[320px] w-full">
+                    <canvas id="lineChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Tarjeta de Gráfica de Barras -->
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex flex-col space-y-4">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h2 class="text-lg font-bold text-gray-900">Ingresos Mensuales</h2>
+                        <p class="text-xs text-gray-400">Desglose monetario acumulado durante el año actual</p>
+                    </div>
+                    <span class="text-xs font-semibold bg-gray-100 text-gray-700 px-2.5 py-1 rounded-md">Valores en USD</span>
+                </div>
+                <!-- Contenedor con altura fija para evitar desborde de Chart.js -->
+                <div class="relative h-[320px] w-full">
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Script original provisto en la lección para renderizar las gráficas -->
+    <script>
+        // Datos para la gráfica de línea
+        const lineCtx = document.getElementById('lineChart').getContext('2d');
+        const lineChart = new Chart(lineCtx, {
+          type: 'line',
+          data: {
+            labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+            datasets: [{
+              label: 'Usuarios 2024',
+              data: [5000, 5500, 6000, 6200, 6800, 7200, 7500, 8000, 8249, 8500, 8800, 9100],
+              borderColor: 'rgb(59, 130, 246)',
+              backgroundColor: 'rgba(59, 130, 246, 0.1)',
+              tension: 0.3,
+              fill: true
+            }, {
+              label: 'Usuarios 2023',
+              data: [4000, 4200, 4500, 4800, 5100, 5400, 5600, 5900, 6200, 6500, 6800, 7000],
+              borderColor: 'rgb(107, 114, 128)',
+              backgroundColor: 'rgba(107, 114, 128, 0.1)',
+              tension: 0.3,
+              fill: true
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'top',
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true
+              }
+            }
+          }
+        });
+    
+        // Datos para la gráfica de barras
+        const barCtx = document.getElementById('barChart').getContext('2d');
+        const barChart = new Chart(barCtx, {
+          type: 'bar',
+          data: {
+            labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+            datasets: [{
+              label: 'Ingresos 2024 ($)',
+              data: [15000, 16500, 18000, 19500, 21000, 22500, 23000, 24000, 24780, 26000, 27500, 29000],
+              backgroundColor: 'rgba(59, 130, 246, 0.8)'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'top',
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true
+              }
+            }
+          }
+        });
+    </script>
+</body>
+</html>
